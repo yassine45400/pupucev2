@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pupuce | Audio Recognition Rust</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">PUPUCE<span class="highlight">.audio</span></div>
+        <ul class="menu">
+            <li><a href="#tech">La Tech</a></li>
+            <li><a href="#algo">Algorithme</a></li>
+            <li><a href="#team">L'Équipe</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="badge">Projet Rust S4 EPITA</span>
+            <h1>De l'Onde <br>à la <span class="gradient-text">Partition</span></h1>
+            <p>
+                Un moteur de reconnaissance audio haute précision capable de transcrire 
+                n'importe quel instrument en temps réel. Codé en Rust pour une performance native.
+            </p>
+            <div class="cta-group">
+                <a href="#demo" class="btn primary">Voir la Démo</a>
+                <a href="https://github.com" class="btn secondary">Code Source</a>
+            </div>
+        </div>
+        
+        <div class="visualizer">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+    </header>
+
+    <section id="tech" class="scrolling-text">
+        <div class="track">
+            <span>RUST LANGUAGE — ZERO ALLOCATION — PITCH DETECTION — SUB-SAMPLE PRECISION — GTK INTERFACE — </span>
+            <span>RUST LANGUAGE — ZERO ALLOCATION — PITCH DETECTION — SUB-SAMPLE PRECISION — GTK INTERFACE — </span>
+        </div>
+    </section>
+
+    <section id="algo" class="container">
+        <h2 class="section-title">Notre Approche : <br>L'Autocorrélation</h2>
+        
+        <div class="grid-3">
+            <div class="card">
+                <h3>01. Pourquoi pas la FFT ?</h3>
+                [cite_start]<p>La FFT (Fast Fourier Transform) manque de précision dans les basses fréquences à cause de la résolution de fenêtre[cite: 31]. Nous avons choisi l'approche temporelle pour une robustesse maximale.</p>
+            </div>
+            
+            <div class="card highlight-card">
+                <h3>02. Autocorrélation Normalisée</h3>
+                <p>Nous comparons le signal avec sa version retardée. [cite_start]Mathématiquement élégant et résistant au bruit[cite: 33]. Complexité optimisée via Rust.</p>
+                <div class="code-snippet">O(N²) -> Optimised Range</div>
+            </div>
+
+            <div class="card">
+                <h3>03. Précision Parabolique</h3>
+                [cite_start]<p>Pour dépasser la limite de l'échantillonnage, nous utilisons une interpolation parabolique sur les pics voisins[cite: 56]. Résultat : précision < 1Hz.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="container">
+        <h2 class="section-title">Groupe Pupuce</h2>
+        <div class="team-list">
+            <div class="member">
+                <span class="role">Dev Rust</span>
+                <span class="name">Wissam Cai</span>
+            </div>
+            <div class="member">
+                <span class="role">Architecture</span>
+                <span class="name">Virgile Pages</span>
+            </div>
+            <div class="member">
+                <span class="role">Algorithmique</span>
+                <span class="name">Yassine Hafid</span>
+            </div>
+            <div class="member">
+                <span class="role">UI/UX & Assets</span>
+                <span class="name">Barthélemy M.K.</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Projet S4 - EPITA. Audio recognition engine.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

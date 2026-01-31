@@ -1,0 +1,178 @@
+:root {
+    --bg: #050507;
+    --surface: #0f0f13;
+    --accent: #4f46e5; /* Indigo */
+    --neon: #00f0ff;    /* Cyan Cyberpunk */
+    --text: #ffffff;
+    --text-muted: #888899;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .logo { font-family: 'Space Grotesk', sans-serif; }
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 5%;
+    align-items: center;
+}
+
+.logo { font-weight: 700; font-size: 1.5rem; letter-spacing: -1px; }
+.highlight { color: var(--neon); }
+
+.menu { display: flex; gap: 2rem; list-style: none; }
+.menu a { text-decoration: none; color: var(--text-muted); transition: 0.3s; }
+.menu a:hover { color: var(--neon); }
+
+/* HERO SECTION */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+    position: relative;
+}
+
+.hero-content { max-width: 600px; z-index: 2; }
+
+.badge {
+    background: rgba(0, 240, 255, 0.1);
+    color: var(--neon);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 5rem;
+    line-height: 1;
+    margin: 1.5rem 0;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--text), var(--neon));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.btn {
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s;
+    display: inline-block;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.primary { background: var(--text); color: var(--bg); margin-right: 1rem; }
+.secondary { border: 1px solid var(--text-muted); color: var(--text); }
+
+/* VISUALIZER ANIMATION */
+.visualizer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 300px;
+}
+
+.bar {
+    width: 20px;
+    background: var(--neon);
+    border-radius: 20px;
+    animation: equalizer 1s ease-in-out infinite;
+    box-shadow: 0 0 20px var(--neon);
+}
+
+@keyframes equalizer {
+    0%, 100% { height: 20%; opacity: 0.3; }
+    50% { height: 100%; opacity: 1; }
+}
+
+/* Génération de délais aléatoires pour les barres */
+.bar:nth-child(1) { animation-duration: 0.8s; }
+.bar:nth-child(2) { animation-duration: 1.2s; }
+.bar:nth-child(3) { animation-duration: 0.5s; }
+.bar:nth-child(4) { animation-duration: 1.5s; }
+.bar:nth-child(5) { animation-duration: 0.9s; }
+.bar:nth-child(6) { animation-duration: 1.1s; }
+.bar:nth-child(7) { animation-duration: 0.7s; }
+.bar:nth-child(8) { animation-duration: 1.3s; }
+.bar:nth-child(9) { animation-duration: 0.6s; }
+
+/* CARDS & GRID */
+.container { padding: 5rem 10%; }
+.section-title { font-size: 3rem; margin-bottom: 4rem; }
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--surface);
+    padding: 2.5rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: 0.3s;
+}
+
+.card:hover { border-color: var(--neon); transform: translateY(-5px); }
+.card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+.card p { color: var(--text-muted); line-height: 1.5; }
+
+.highlight-card {
+    background: linear-gradient(145deg, var(--surface), rgba(0, 240, 255, 0.05));
+    border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+.code-snippet {
+    margin-top: 1rem;
+    font-family: monospace;
+    color: var(--neon);
+    background: rgba(0,0,0,0.3);
+    padding: 0.5rem;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* TEAM LIST */
+.team-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--surface);
+}
+
+.member {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--surface);
+    transition: 0.3s;
+}
+
+.member:hover { padding-left: 1rem; background: rgba(255,255,255,0.02); }
+.member .role { color: var(--text-muted); font-family: monospace; }
+.member .name { font-size: 1.5rem; font-weight: 700; }
+
+footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; }
